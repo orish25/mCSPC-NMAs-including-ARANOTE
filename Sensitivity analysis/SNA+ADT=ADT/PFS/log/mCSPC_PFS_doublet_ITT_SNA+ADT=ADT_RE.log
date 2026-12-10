@@ -1,0 +1,46 @@
+Script: Sensitivity analysis/SNA+ADT=ADT/PFS/code/mCSPC_PFS_doublet_ITT_SNA+ADT=ADT_RE.R 
+Start time: 2026-11-30 19:43:28.598872 
+Warning: package ‘R2OpenBUGS’ was built under R version 4.5.3
+    DAR+ADT         ADT DAR+DOC+ADT     DOC+ADT     ENZ+ADT     ABI+ADT     APA+ADT ENZ+DOC+ADT ABI+DOC+ADT 
+0.336254167 0.001044444 0.938391667 0.160879167 0.437236111 0.642093056 0.439293056 0.762780556 0.782027778 
+    DAR+ADT         ADT DAR+DOC+ADT     DOC+ADT     ENZ+ADT     ABI+ADT     APA+ADT ENZ+DOC+ADT ABI+DOC+ADT 
+0.339876389 0.001972222 0.929866667 0.164425000 0.447984722 0.635523611 0.446744444 0.759158333 0.774448611 
+[1] "Posterior means of treatment effects (log hazard ratios):"
+      d[2]       d[3]       d[4]       d[5]       d[6]       d[7]       d[8]       d[9] 
+-0.6142820  0.6982689 -0.2082614  0.1340617  0.3148418  0.1223394  0.4661156  0.4838899 
+[1] "Posterior variance-covariance matrix:"
+           d[2]       d[3]       d[4]       d[5]       d[6]       d[7]       d[8]       d[9]
+d[2] 0.05708842 0.05729308 0.05707973 0.05664293 0.05692308 0.05695383 0.05693757 0.05725340
+d[3] 0.05729308 0.11378925 0.07024245 0.05688834 0.06109244 0.05669371 0.07020928 0.07051132
+d[4] 0.05707973 0.07024245 0.07028901 0.05656351 0.06104376 0.05686582 0.07014452 0.07027025
+d[5] 0.05664293 0.05688834 0.05656351 0.08068436 0.05647526 0.05645610 0.05651541 0.05664408
+d[6] 0.05692308 0.06109244 0.06104376 0.05647526 0.07498480 0.05683299 0.06098495 0.06124166
+d[7] 0.05695383 0.05669371 0.05686582 0.05645610 0.05683299 0.10688290 0.05686753 0.05675011
+d[8] 0.05693757 0.07020928 0.07014452 0.05651541 0.06098495 0.05686753 0.12142448 0.06985482
+d[9] 0.05725340 0.07051132 0.07027025 0.05664408 0.06124166 0.05675011 0.06985482 0.12073969
+
+End time: 2026-11-30 19:43:59.07003 
+R version 4.5.1 (2025-06-13 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26200)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_United Kingdom.utf8  LC_CTYPE=English_United Kingdom.utf8    LC_MONETARY=English_United Kingdom.utf8
+[4] LC_NUMERIC=C                            LC_TIME=English_United Kingdom.utf8    
+
+time zone: Europe/London
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] coda_0.19-4.1    readxl_1.4.5     R2OpenBUGS_3.2-5
+
+loaded via a namespace (and not attached):
+ [1] cellranger_1.1.0  lattice_0.22-7    magrittr_2.0.3    glue_1.8.0        tibble_3.3.0      pkgconfig_2.0.3  
+ [7] lifecycle_1.0.5   cli_3.6.5         grid_4.5.1        vctrs_0.6.5       compiler_4.5.1    boot_1.3-31      
+[13] rstudioapi_0.18.0 tools_4.5.1       pillar_1.11.1     rlang_1.1.6      

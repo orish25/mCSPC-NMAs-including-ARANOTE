@@ -1,0 +1,31 @@
+Script: Sub group analyses/PFS/ECOG/ECOG 1/code/mCSPC_PFS_NormId_FE_ECOG1.R 
+Start time: 2026-11-30 21:08:36.51241 
+Warning: package ‘R2OpenBUGS’ was built under R version 4.5.3
+     DAR+ADT          ADT  DAR+DOC+ADT      DOC+ADT      ENZ+ADT      APA+ADT  ABI+DOC+ADT      ABI+ADT 
+0.3082142857 0.0005253968 0.7700888889 0.1971857143 0.5210047619 0.5408031746 0.7308285714 0.9313492063 
+
+End time: 2026-11-30 21:08:48.51835 
+R version 4.5.1 (2025-06-13 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26200)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_United Kingdom.utf8  LC_CTYPE=English_United Kingdom.utf8    LC_MONETARY=English_United Kingdom.utf8
+[4] LC_NUMERIC=C                            LC_TIME=English_United Kingdom.utf8    
+
+time zone: Europe/London
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5     R2OpenBUGS_3.2-5
+
+loaded via a namespace (and not attached):
+ [1] cellranger_1.1.0  lattice_0.22-7    coda_0.19-4.1     magrittr_2.0.3    glue_1.8.0        tibble_3.3.0     
+ [7] pkgconfig_2.0.3   lifecycle_1.0.5   cli_3.6.5         grid_4.5.1        vctrs_0.6.5       compiler_4.5.1   
+[13] boot_1.3-31       rstudioapi_0.18.0 tools_4.5.1       pillar_1.11.1     rlang_1.1.6      

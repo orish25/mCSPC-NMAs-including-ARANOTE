@@ -1,0 +1,35 @@
+Script: Class effects/Scenario 1 - SNA+ADT and ADT separate/PFS/code/mCSPC_PFS_RE_class effects_SNA+ADT separate.R 
+Start time: 2026-11-27 17:19:10.68901 
+Warning: package ‘R2OpenBUGS’ was built under R version 4.5.3
+        ADT     DAR+ADT DAR+DOC+ADT     DOC+ADT     ENZ+ADT     ABI+ADT     APA+ADT     SNA+ADT ABI+DOC+ADT 
+ 0.13495778  0.49440444  0.91144889  0.28761600  0.40670133  0.68089133  0.55414533  0.02897044  0.81926400 
+ENZ+DOC+ADT SNA+DOC+ADT 
+ 0.75955933  0.42204111 
+
+End time: 2026-11-27 17:22:25.191945 
+R version 4.5.1 (2025-06-13 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26200)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_United Kingdom.utf8  LC_CTYPE=English_United Kingdom.utf8   
+[3] LC_MONETARY=English_United Kingdom.utf8 LC_NUMERIC=C                           
+[5] LC_TIME=English_United Kingdom.utf8    
+
+time zone: Europe/London
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5     R2OpenBUGS_3.2-5
+
+loaded via a namespace (and not attached):
+ [1] cellranger_1.1.0  lattice_0.22-7    coda_0.19-4.1     magrittr_2.0.3    glue_1.8.0       
+ [6] tibble_3.3.0      pkgconfig_2.0.3   lifecycle_1.0.5   cli_3.6.5         grid_4.5.1       
+[11] vctrs_0.6.5       compiler_4.5.1    boot_1.3-31       rstudioapi_0.18.0 tools_4.5.1      
+[16] pillar_1.11.1     rlang_1.1.6      

@@ -1,0 +1,45 @@
+Script: Sensitivity analysis/PFS excluding ENZAMET and Vaishampayan/PFS/code/mCSPC_PFS_doublet_ITT_sensitivity_RE.R 
+Start time: 2026-12-01 15:41:20.605025 
+Warning: package ‘R2OpenBUGS’ was built under R version 4.5.3
+    DAR+ADT         ADT DAR+DOC+ADT     DOC+ADT     ENZ+ADT     ABI+ADT     APA+ADT ABI+DOC+ADT 
+0.429347619 0.001373016 0.972212698 0.225798413 0.284325397 0.715050794 0.534961905 0.836930159 
+    DAR+ADT         ADT DAR+DOC+ADT     DOC+ADT     ENZ+ADT     ABI+ADT     APA+ADT ABI+DOC+ADT 
+0.433477778 0.001914286 0.969238095 0.222879365 0.290179365 0.710849206 0.538176190 0.833285714 
+[1] "Posterior means of treatment effects (log hazard ratios):"
+      d[2]       d[3]       d[4]       d[5]       d[6]       d[7]       d[8] 
+-0.6178739  0.6940373 -0.2135544 -0.1559989  0.3085214  0.1158788  0.4790206 
+[1] "Posterior variance-covariance matrix:"
+           d[2]       d[3]       d[4]       d[5]       d[6]       d[7]       d[8]
+d[2] 0.03931104 0.03871689 0.03919551 0.03949213 0.03927053 0.03918184 0.03939136
+d[3] 0.03871689 0.07130236 0.04655941 0.03909852 0.04125342 0.03825957 0.04668619
+d[4] 0.03919551 0.04655941 0.04725459 0.03940114 0.04175864 0.03919630 0.04747016
+d[5] 0.03949213 0.03909852 0.03940114 0.06932773 0.03952587 0.03964951 0.03973041
+d[6] 0.03927053 0.04125342 0.04175864 0.03952587 0.05067829 0.03911724 0.04205800
+d[7] 0.03918184 0.03825957 0.03919630 0.03964951 0.03911724 0.07143032 0.03925479
+d[8] 0.03939136 0.04668619 0.04747016 0.03973041 0.04205800 0.03925479 0.08039071
+
+End time: 2026-12-01 15:41:55.00677 
+R version 4.5.1 (2025-06-13 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26200)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_United Kingdom.utf8  LC_CTYPE=English_United Kingdom.utf8    LC_MONETARY=English_United Kingdom.utf8
+[4] LC_NUMERIC=C                            LC_TIME=English_United Kingdom.utf8    
+
+time zone: Europe/London
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] coda_0.19-4.1    readxl_1.4.5     R2OpenBUGS_3.2-5
+
+loaded via a namespace (and not attached):
+ [1] cellranger_1.1.0  lattice_0.22-7    magrittr_2.0.3    glue_1.8.0        tibble_3.3.0      pkgconfig_2.0.3  
+ [7] lifecycle_1.0.5   cli_3.6.5         grid_4.5.1        vctrs_0.6.5       compiler_4.5.1    boot_1.3-31      
+[13] rstudioapi_0.18.0 tools_4.5.1       pillar_1.11.1     rlang_1.1.6      

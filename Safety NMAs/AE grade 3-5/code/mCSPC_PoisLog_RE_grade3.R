@@ -3,7 +3,10 @@
 
 # Load the R2OpenBUGS package
 library(R2OpenBUGS)
+library(readxl)
 
+# Load data
+mCSPC_grade_3_5 <- read_excel("Safety NMAs/AE grade 3-5/data/mCSPC grade 3-5.xlsx")
 
 # Poisson likelihood, log link, random effects
 
@@ -166,15 +169,115 @@ bugs_object_re <- bugs(data = bugs_data, inits = bugs_inits,
                      model = model_poisson_log_re, clearWD = TRUE, 
                      summary.only = FALSE,
                      n.iter = (num_sims + burn_in), n.burnin = burn_in,
-                     n.chains = n_chains, bugs.seed = 1 ,debug = TRUE)
+                     n.chains = n_chains, bugs.seed = 1 ,debug = FALSE)
 
 # Look at the raw bugs_object
 bugs_object_re$DIC
 bugs_object_re$summary
 
-# Format the odds ratios
+# Format the rate ratios
 cross_hr_re_grade3 <- cross_effect(bugs_object = bugs_object_re, t_names = c("ADT", "DAR+ADT", "DAR+DOC+ADT", "DOC+ADT", "ENZA+ADT", "ABI+ADT", "APA+ADT", "SNA+ADT", "ABI+DOC+ADT"), med = TRUE, exp = TRUE)
-write.csv(x = cross_hr_re_grade3, file = "cross_hr_re_grade3.csv")
+
+#save output
+library(openxlsx)
+
+t_names <- c("ADT", "DAR+ADT", "DAR+DOC+ADT", "DOC+ADT", "ENZA+ADT", "ABI+ADT", 
+             "APA+ADT", "SNA+ADT", "ABI+DOC+ADT")
+
+export_bugs_results <- function(bugs_object, bugs_data, t_names, cross_table,
+                                file_stem, effect = "RR") {
+  
+  nt  <- bugs_data$nt
+  sm  <- bugs_object$summary
+  fmt <- function(x, d = 3) formatC(x, format = "f", digits = d)
+  
+  # Save the entire bugs object (reload with readRDS)
+  saveRDS(bugs_object, file = paste0(file_stem, "_bugs_object.rds"))
+  
+  # Sheet 1: cross effects table
+  sheet_cross <- as.data.frame(cross_table)
+  sheet_cross <- cbind(Treatment = rownames(sheet_cross), sheet_cross)
+  
+  # Sheet 2: model fit and run settings
+  sheet_fit <- data.frame(
+    Metric = c("DIC", "pD", "Mean deviance", "Total residual deviance (mean)",
+               "Number of chains", "Iterations per chain (incl. burn-in)",
+               "Burn-in per chain", "Posterior samples saved"),
+    Value = c(bugs_object$DIC, bugs_object$pD, bugs_object$mean$deviance,
+              sm["totresdev", "mean"], bugs_object$n.chains, bugs_object$n.iter,
+              bugs_object$n.burnin, bugs_object$n.sims)
+  )
+  
+  # Sheet 3: relative effects vs reference (log scale and ratio scale)
+  d_sm <- sm[paste0("d[", 2:nt, "]"), , drop = FALSE]
+  sheet_rel <- data.frame(
+    Treatment  = t_names[2:nt],
+    Comparator = t_names[1],
+    `log RR mean`  = d_sm[, "mean"],
+    `log RR sd`    = d_sm[, "sd"],
+    `log RR 2.5%`  = d_sm[, "2.5%"],
+    `log RR 97.5%` = d_sm[, "97.5%"],
+    `RR median`    = exp(d_sm[, "50%"]),
+    `RR 2.5%`      = exp(d_sm[, "2.5%"]),
+    `RR 97.5%`     = exp(d_sm[, "97.5%"]),
+    `RR (95% CrI)` = paste0(fmt(exp(d_sm[, "50%"]), 2), " (",
+                            fmt(exp(d_sm[, "2.5%"]), 2), ", ",
+                            fmt(exp(d_sm[, "97.5%"]), 2), ")"),
+    Rhat  = d_sm[, "Rhat"],
+    n.eff = d_sm[, "n.eff"],
+    check.names = FALSE, row.names = NULL
+  )
+  
+  # Sheet 4: ranks and SUCRA
+  sucra <- calculate_sucra(bugs_object, bugs_data, t_names)
+  rk    <- sm[paste0("rk[", 1:nt, "]"), , drop = FALSE]
+  best  <- sm[paste0("best[", 1:nt, "]"), "mean"]
+  
+  sheet_rank <- data.frame(
+    Treatment = t_names,
+    SUCRA = as.numeric(sucra),
+    `Mean rank`   = rk[, "mean"],
+    `Median rank` = rk[, "50%"],
+    `Rank 2.5%`   = rk[, "2.5%"],
+    `Rank 97.5%`  = rk[, "97.5%"],
+    `Mean rank (95% CrI)` = paste0(fmt(rk[, "mean"]), " (", fmt(rk[, "2.5%"]), ", ",
+                                   fmt(rk[, "97.5%"]), ")"),
+    `P(best)` = best,
+    Rhat = rk[, "Rhat"],
+    check.names = FALSE, row.names = NULL
+  )
+  sheet_rank <- sheet_rank[order(-sheet_rank$SUCRA), ]
+  
+  # Sheet 5: rank probabilities (rows = treatments, columns = rank)
+  rank_probs <- sapply(1:nt, function(h)
+    sapply(1:nt, function(k) sm[paste0("prob[", h, ",", k, "]"), "mean"]))
+  rownames(rank_probs) <- t_names
+  colnames(rank_probs) <- paste("Rank", 1:nt)
+  sheet_probs <- cbind(Treatment = t_names, as.data.frame(rank_probs))
+  
+  # Sheet 6: complete bugs summary
+  sheet_full <- cbind(Parameter = rownames(sm), as.data.frame(sm))
+  
+  write.xlsx(
+    list("Cross effects (RR)" = sheet_cross,
+         "Model fit"          = sheet_fit,
+         "Relative effects"   = sheet_rel,
+         "Ranks and SUCRA"    = sheet_rank,
+         "Rank probabilities" = sheet_probs,
+         "Full bugs summary"  = sheet_full),
+    file = paste0(file_stem, "_results.xlsx"),
+    colWidths = "auto", headerStyle = createStyle(textDecoration = "bold")
+  )
+}
+
+export_bugs_results(
+  bugs_object = bugs_object_re,
+  bugs_data   = bugs_data,
+  t_names     = t_names,
+  cross_table = cross_hr_re_grade3,
+  file_stem   = "Safety NMAs/AE grade 3-5/output/ae_grade3_5_re"
+)
+
 
 calculate_sucra(bugs_object = bugs_object_re, bugs_data = bugs_data, t_names = c("ADT", "DAR+ADT", "DAR+DOC+ADT", "DOC+ADT", "ENZA+ADT", "ABI+ADT", "APA+ADT", "SNA+ADT", "ABI+DOC+ADT"))
 

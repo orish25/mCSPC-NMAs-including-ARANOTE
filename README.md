@@ -4,10 +4,19 @@ Code and data for mCSPC NMA publication
 OpenBUGS must be installed to run these analyses. This is a separate software to R and RStudio and can be downloaded from the link below:
 https://www.mrc-bsu.cam.ac.uk/software/bugs/openbugs/ 
 
-# Instructions on running aggregate data models
-These apply to all analyses i.e., base case proportional hazards, sensitivity analyses, class effects, inconsistency, safety, FACT-P and subgroup analyses. We focus on the OS base case analysis as an example.
+# Data lineage and folder structure
+Each individual analysis folder contains:
+- a code subfolder with the corresponding R scripts 
+- a data subfolder with the final inputs derived from the systematic literature review (SLR)
+- an output subfolder with the cross effects tables from the NMAs
+- a log subfolder with the execution log
 
-Load the mCSPC_OS_doublet_ITT_base_case_FE script into your working space
+Running the R scripts generates the analysis results from the inputs.
+
+# Instructions on running aggregate data models
+These apply to all analyses i.e., base case proportional hazards, class effects, inconsistency, safety, subgroup analyses and various sensitivity analyses. We focus on the OS base case analysis as an example.
+
+Load the mCSPC_OS_doublet_ITT_final_FE script into your working space
 Installation: Before using the R2OpenBugs package, you need to install it. You can install it from CRAN using the following R code:
 install.packages("R2OpenBugs")
 
@@ -21,7 +30,7 @@ Load the readxl library in your R script:
 library(readxl)
 
 Import the data from the excel file: Use the read_excel function to read the Excel file. Specify the file path as an argument. e.g., 
-mCSPC_OS_doublet_ITT_final <- read_excel ("mCSPC OS doublet ITT final.xlsx")
+mCSPC_OS_doublet_ITT_final <- read_excel ("Base case/OS/data/mCSPC OS doublet ITT final.xlsx")
 
 Running the Model:
 Highlight the contents of the code and run the model.

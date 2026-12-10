@@ -1,0 +1,44 @@
+Script: Sensitivity analysis/Exclude 3 trials/OS/code/mCSPC_OS_doublet_ITT_selected_models_FE.R 
+Start time: 2026-11-30 19:33:59.521573 
+Warning: package ‘R2OpenBUGS’ was built under R version 4.5.3
+    DAR+ADT         ADT DAR+DOC+ADT     DOC+ADT     ENZ+ADT     ABI+ADT     APA+ADT 
+0.334424074 0.007533333 0.968325926 0.269746296 0.622322222 0.642479630 0.655168519 
+    DAR+ADT         ADT DAR+DOC+ADT     DOC+ADT     ENZ+ADT     ABI+ADT     APA+ADT 
+0.322529630 0.007572222 0.968811111 0.278550000 0.600903704 0.689057407 0.632575926 
+[1] "Posterior means of treatment effects (log hazard ratios):"
+        d[2]         d[3]         d[4]         d[5]         d[6]         d[7] 
+-0.254605516  0.396167252  0.003128065  0.161308448  0.201195796  0.176575438 
+[1] "Posterior variance-covariance matrix:"
+           d[2]       d[3]       d[4]       d[5]       d[6]       d[7]
+d[2] 0.02295475 0.02295377 0.02293394 0.02299132 0.02291550 0.02296069
+d[3] 0.02295377 0.03326823 0.02560470 0.02297016 0.02320646 0.02298244
+d[4] 0.02293394 0.02560470 0.02558643 0.02297814 0.02321014 0.02294995
+d[5] 0.02299132 0.02297016 0.02297814 0.03484067 0.02298510 0.02304321
+d[6] 0.02291550 0.02320646 0.02321014 0.02298510 0.02726178 0.02293978
+d[7] 0.02296069 0.02298244 0.02294995 0.02304321 0.02293978 0.03339329
+
+End time: 2026-11-30 19:34:23.362738 
+R version 4.5.1 (2025-06-13 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26200)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_United Kingdom.utf8  LC_CTYPE=English_United Kingdom.utf8    LC_MONETARY=English_United Kingdom.utf8
+[4] LC_NUMERIC=C                            LC_TIME=English_United Kingdom.utf8    
+
+time zone: Europe/London
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] coda_0.19-4.1    readxl_1.4.5     R2OpenBUGS_3.2-5
+
+loaded via a namespace (and not attached):
+ [1] cellranger_1.1.0  lattice_0.22-7    magrittr_2.0.3    glue_1.8.0        tibble_3.3.0      pkgconfig_2.0.3  
+ [7] lifecycle_1.0.5   cli_3.6.5         grid_4.5.1        vctrs_0.6.5       compiler_4.5.1    boot_1.3-31      
+[13] rstudioapi_0.18.0 tools_4.5.1       pillar_1.11.1     rlang_1.1.6      

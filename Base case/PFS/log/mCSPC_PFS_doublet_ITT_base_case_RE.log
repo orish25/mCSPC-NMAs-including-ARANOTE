@@ -1,0 +1,46 @@
+Script: Base case/PFS/code/mCSPC_PFS_doublet_ITT_base_case_RE.R 
+Start time: 2026-11-27 16:50:01.762514 
+Warning: package ‘R2OpenBUGS’ was built under R version 4.5.3
+        ADT     DAR+ADT DAR+DOC+ADT     DOC+ADT     ENZ+ADT     ABI+ADT     APA+ADT     SNA+ADT ABI+DOC+ADT 
+0.125327778 0.501765278 0.968943056 0.325734722 0.379070833 0.750304167 0.594475000 0.002719444 0.851659722 
+        ADT     DAR+ADT DAR+DOC+ADT     DOC+ADT     ENZ+ADT     ABI+ADT     APA+ADT     SNA+ADT ABI+DOC+ADT 
+0.125127778 0.501809722 0.971327778 0.319701389 0.381411111 0.746831944 0.596911111 0.002116667 0.854762500 
+[1] "Posterior means of treatment effects (log hazard ratios):"
+      d[2]       d[3]       d[4]       d[5]       d[6]       d[7]       d[8]       d[9] 
+ 0.6141999  1.3108144  0.4043411  0.4641096  0.9274571  0.7346324 -0.5339257  1.0978684 
+[1] "Posterior variance-covariance matrix:"
+              d[2]          d[3]          d[4]          d[5]          d[6]          d[7]          d[8]          d[9]
+d[2]  4.012309e-02  0.0001765841  9.495252e-05 -9.578334e-05  0.0002359403  1.677756e-04 -8.742281e-05  8.423256e-05
+d[3]  1.765841e-04  0.0352038025  8.367756e-03 -1.073660e-04  0.0026591551  3.001776e-04 -1.636620e-04  8.403450e-03
+d[4]  9.495252e-05  0.0083677558  8.459610e-03  2.784443e-05  0.0026366629  1.084004e-04 -7.857640e-05  8.344172e-03
+d[5] -9.578334e-05 -0.0001073660  2.784443e-05  3.034934e-02  0.0001096076 -3.204173e-04  3.039382e-02 -2.589105e-05
+d[6]  2.359403e-04  0.0026591551  2.636663e-03  1.096076e-04  0.0120074982  1.093322e-04 -1.722261e-04  2.650072e-03
+d[7]  1.677756e-04  0.0003001776  1.084004e-04 -3.204173e-04  0.0001093322  3.321717e-02 -2.742513e-04  1.948604e-05
+d[8] -8.742281e-05 -0.0001636620 -7.857640e-05  3.039382e-02 -0.0001722261 -2.742513e-04  6.207117e-02 -2.009092e-04
+d[9]  8.423256e-05  0.0084034503  8.344172e-03 -2.589105e-05  0.0026500721  1.948604e-05 -2.009092e-04  4.220584e-02
+
+End time: 2026-11-27 16:50:35.759101 
+R version 4.5.1 (2025-06-13 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26200)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_United Kingdom.utf8  LC_CTYPE=English_United Kingdom.utf8    LC_MONETARY=English_United Kingdom.utf8
+[4] LC_NUMERIC=C                            LC_TIME=English_United Kingdom.utf8    
+
+time zone: Europe/London
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] coda_0.19-4.1    readxl_1.4.5     R2OpenBUGS_3.2-5
+
+loaded via a namespace (and not attached):
+ [1] cellranger_1.1.0  lattice_0.22-7    magrittr_2.0.3    glue_1.8.0        tibble_3.3.0      pkgconfig_2.0.3   lifecycle_1.0.5  
+ [8] cli_3.6.5         grid_4.5.1        vctrs_0.6.5       compiler_4.5.1    boot_1.3-31       rstudioapi_0.18.0 tools_4.5.1      
+[15] pillar_1.11.1     rlang_1.1.6      

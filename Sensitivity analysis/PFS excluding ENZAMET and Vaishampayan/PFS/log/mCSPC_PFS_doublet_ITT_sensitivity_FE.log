@@ -1,0 +1,45 @@
+Script: Sensitivity analysis/PFS excluding ENZAMET and Vaishampayan/PFS/code/mCSPC_PFS_doublet_ITT_sensitivity_FE.R 
+Start time: 2026-12-01 15:40:28.857282 
+Warning: package ‘R2OpenBUGS’ was built under R version 4.5.3
+     DAR+ADT          ADT  DAR+DOC+ADT      DOC+ADT      ENZ+ADT      ABI+ADT      APA+ADT  ABI+DOC+ADT 
+4.250254e-01 1.587302e-06 9.921587e-01 2.049381e-01 2.687730e-01 7.190841e-01 5.409460e-01 8.490730e-01 
+     DAR+ADT          ADT  DAR+DOC+ADT      DOC+ADT      ENZ+ADT      ABI+ADT      APA+ADT  ABI+DOC+ADT 
+4.294524e-01 1.587302e-06 9.921079e-01 1.901175e-01 2.797857e-01 7.169317e-01 5.443857e-01 8.472175e-01 
+[1] "Posterior means of treatment effects (log hazard ratios):"
+      d[2]       d[3]       d[4]       d[5]       d[6]       d[7]       d[8] 
+-0.6096276  0.6899939 -0.2163244 -0.1475203  0.3131360  0.1246194  0.4763679 
+[1] "Posterior variance-covariance matrix:"
+           d[2]       d[3]       d[4]       d[5]       d[6]       d[7]       d[8]
+d[2] 0.01864795 0.01855074 0.01858498 0.01870055 0.01859494 0.01863682 0.01843765
+d[3] 0.01855074 0.02624759 0.02086517 0.01856745 0.01944037 0.01852251 0.02072741
+d[4] 0.01858498 0.02086517 0.02090767 0.01863046 0.01946671 0.01858222 0.02078094
+d[5] 0.01870055 0.01856745 0.01863046 0.02808826 0.01864345 0.01872678 0.01848951
+d[6] 0.01859494 0.01944037 0.01946671 0.01864345 0.02219445 0.01858866 0.01932500
+d[7] 0.01863682 0.01852251 0.01858222 0.01872678 0.01858866 0.03070212 0.01841951
+d[8] 0.01843765 0.02072741 0.02078094 0.01848951 0.01932500 0.01841951 0.03317426
+
+End time: 2026-12-01 15:40:53.622964 
+R version 4.5.1 (2025-06-13 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26200)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_United Kingdom.utf8  LC_CTYPE=English_United Kingdom.utf8    LC_MONETARY=English_United Kingdom.utf8
+[4] LC_NUMERIC=C                            LC_TIME=English_United Kingdom.utf8    
+
+time zone: Europe/London
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] coda_0.19-4.1    readxl_1.4.5     R2OpenBUGS_3.2-5
+
+loaded via a namespace (and not attached):
+ [1] cellranger_1.1.0  lattice_0.22-7    magrittr_2.0.3    glue_1.8.0        tibble_3.3.0      pkgconfig_2.0.3  
+ [7] lifecycle_1.0.5   cli_3.6.5         grid_4.5.1        vctrs_0.6.5       compiler_4.5.1    boot_1.3-31      
+[13] rstudioapi_0.18.0 tools_4.5.1       pillar_1.11.1     rlang_1.1.6      
