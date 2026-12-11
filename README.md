@@ -2,7 +2,7 @@
 Code and data for mCSPC NMA publication
 
 OpenBUGS must be installed to run these analyses. This is a separate software to R and RStudio and can be downloaded from the link below:
-https://www.mrc-bsu.cam.ac.uk/software/bugs/openbugs/ 
+https://drive.google.com/file/d/1u9mPlSYCw3yK4YHyNzyT_0JDzg2yoTiR/view?usp=drive_link 
 
 # Data lineage and folder structure
 Each individual analysis folder contains:
