@@ -33,12 +33,12 @@ Import the data from the excel file: Use the read_excel function to read the Exc
 mCSPC_OS_doublet_ITT_final <- read_excel ("Base case/OS/data/mCSPC OS doublet ITT final.xlsx")
 
 Running the Model:
-Highlight the contents of the code and run the model.
+Highlight the contents of the code (mCSPC_OS_doublet_ITT_final_FE) and run the model.
 
 Results:
-After running the model, a HR cross effects csv file will be saved into your working directory. 
+After running the model, a results excel file will be saved into the output subfolder of the specific analysis. 
 
-You can also access the results using the coda.samples function. This will provide a coda object with trace plots, summary statistics, and other useful information for posterior analysis.
+You can also extract the posterior samples using the coda.samples() function, which returns a coda object that can be used to generate trace plots, obtain summary statistics, and perform other posterior analyses.
 
 # Alternative method to load aggregate data using the RStudio GUI
 Alternatively, data can be easily loaded using the "import Excel data into R" option using the RStudio GUI
